@@ -23,6 +23,10 @@ End with one line for the user: how many questions the reader missed, how many s
 
 A normal run costs three agent calls, and two rounds cost five.
 
+## Diagrams
+
+If the draft contains a diagram, give each reader agent a plain list of the node labels and the arrow labels beside the draft. A reader agent reads code as code, and code does not show the shape. Count a changed diagram block as one repaired sentence in step 8. The guard script treats the whole fence as one unit. See `references/visuals.md` for the diagram rules.
+
 ## If the tool has no fresh agents
 
 Do not play the reader yourself. Run the scripts of the full level and step 8 only. Tell the user in one line that the reader test did not run.

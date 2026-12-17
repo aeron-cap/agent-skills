@@ -22,3 +22,4 @@ End with one line for the user: where the samples came from, and what the two sc
 - The date proof shows that a page existed before 2022-11-30. It does not show who wrote the page.
 - The saved samples belong to their authors. They stay on this machine as reading material. Do not copy them into the document, the repository, or a reply.
 - The measure script counts sentences. It cannot tell whether a text is clear.
+- A diagram in a `mermaid` or `ascii` fence is code. The measure script does not count it. The factdiff script in compare mode does not count words inside the fence. The self-check covers the diagram labels instead (see `references/visuals.md`).

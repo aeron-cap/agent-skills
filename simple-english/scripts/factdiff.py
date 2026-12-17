@@ -7,6 +7,8 @@
 The first form prints places to read again. It finds candidates, not proof of a
 change, and it always exits 0. The second form exits 1 when a sentence outside
 the allowed set changed, or when a sentence was added outside the allowed set.
+Words inside a mermaid or ascii diagram fence do not count as prose facts in
+compare mode. The unchanged mode still compares the whole fence as one unit.
 """
 import argparse
 import os
@@ -57,6 +59,10 @@ PATH_RE = re.compile(
 )
 FLAG_RE = re.compile(r"(?<![\w-])--?[A-Za-z][\w-]*(?:=[^\s,;]+)?")
 CODE_RE = re.compile(r"`+([^`\n]+)`+")
+DIAGRAM_RE = re.compile(
+    r"^[ \t]*```(?:mermaid|ascii)\b.*?^[ \t]*```[ \t]*$",
+    re.MULTILINE | re.DOTALL | re.IGNORECASE,
+)
 NAME_RE = re.compile(r"\b[A-Z][A-Za-z0-9]*(?:[ -][A-Z][A-Za-z0-9]*)*\b")
 
 NEGATIONS = ["not", "no", "never", "none", "without"]
@@ -80,9 +86,14 @@ def normalize_item(s):
     return re.sub(r"\s+", " ", s.strip().strip("`").rstrip(".,;:)")).strip()
 
 
+def strip_diagrams(text):
+    """Remove mermaid and ascii diagram fences so that label words are not prose facts."""
+    return DIAGRAM_RE.sub(" ", text)
+
+
 def strip_code(text):
-    """Remove code spans, URLs and paths so that their words are not read as prose."""
-    t = CODE_RE.sub(" ", text)
+    """Remove diagram fences, code spans, URLs and paths so that their words are not read as prose."""
+    t = CODE_RE.sub(" ", strip_diagrams(text))
     t = URL_RE.sub(" ", t)
     t = PATH_RE.sub(" ", t)
     return t
@@ -102,6 +113,7 @@ def numbers(text):
 
 
 def code_items(text):
+    text = strip_diagrams(text)
     items = set()
     for m in CODE_RE.finditer(text):
         items.add(normalize_item(m.group(1)))

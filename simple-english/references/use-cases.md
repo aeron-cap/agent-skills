@@ -60,6 +60,14 @@ Mode: strict. STE was written so that non-native maintenance crews can read Engl
 
 Mode: procedural, hard length limits. Buttons and labels are technical names and are exempt. Body copy follows the rules: "No projects yet. Create a project to start."
 
+## Diagrams in text or in a reply
+
+Mode: a flowchart for steps and branches stays procedural. A graph for parts and connections stays descriptive. Read `references/visuals.md` before you draw.
+
+- Mermaid goes in a file that renders Mermaid. ASCII goes in a chat reply and in plain text.
+- Labels follow the word swaps and the one-word-one-meaning rule. Arrows name the relation.
+- A decision diamond shows the condition first. Each branch label names its condition.
+
 ## Where STE does not fit
 
 Do not use STE for marketing pages, launch posts, blog posts, or brand writing. STE removes persuasion. Write those texts in your own voice, and use STE for the docs that they link to.

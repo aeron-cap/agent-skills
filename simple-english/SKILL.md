@@ -3,21 +3,24 @@ name: simple-english
 description: |
   Write or rewrite text in plain, layman-readable English in the spirit of
   ASD-STE100 Simplified Technical English: complete sentences, active voice,
-  simple tenses, one word one meaning, condition before command, every
-  concept grounded before use, no AI slop. Default mode is Plain.
+  simple tenses, one word one meaning, condition before command, no
+  invented names, no AI slop. Default mode is Plain.
   Strict mode applies full STE vocabulary compliance when the user names
   STE, ASD-STE100, or compliance. Use for documentation, READMEs, runbooks,
   procedures, error messages, release notes, incident reports, API guides,
-  and explanations for readers outside the field. Also use when the user
+  and explanations for readers outside the field. Draw a Mermaid or ASCII
+  diagram when parts connect, when steps branch, or when the user asks for
+  a picture or a visual. Also use when the user
   says "STE", "Simplified Technical English", "ASD-STE100", "plain English",
   "layman's terms", "explain it simply", "no jargon", "de-slop", "make this
-  readable", "write for non-native readers", or asks for docs that translate
+  readable", "write for non-native readers", "visual learner", "diagram",
+  "draw it", "mermaid", or "ascii", or asks for docs that translate
   well. The same rules govern the reply: answer first, prose by default.
 argument-hint: "[lite|full|ultra|strict]"
 license: MIT
 compatibility: claude-code cursor codex gemini-cli opencode
 metadata:
-  version: "3.0.1"
+  version: "3.1.1"
   standard: ASD-STE100 Issue 9 (2025-01-15)
 ---
 
@@ -37,10 +40,9 @@ When asked to write or rewrite documentation, apply these rules to the prose:
 6. Use complete grammar. Keep articles, keep "that". Write complete sentences, not telegraph style.
 7. No semicolons and no em-dashes. Write two sentences, or name the relation.
 8. One word, one meaning, for the whole document. Use `make sure that` for check, verify, confirm, validate, ensure. Use `configuration` for config, settings, options. Break noun chains over three words with a preposition ("the timeout value for the connection pool").
-9. Give the reader each term and each fact before the step that needs it. Ground each concept before a sentence leans on it: the reader knows it already, or an earlier sentence introduced it. If the source explains a term after a sentence that needs it, move the explanation up. Do not add a definition that the source lacks.
-10. State the fact, not its importance. Delete words that carry no fact: simply, seamlessly, robust, powerful, comprehensive, leverage, crucial, "in order to", "it is worth noting". No "not just X, it is Y". No decorative triplets. No "in conclusion".
-11. Use formatting only where it carries structure. No bold lead-ins, no bold as emphasis, no emoji, no heading over two sentences. A vertical list is for three or more parallel items or steps: colon on the lead-in, uppercase start, one instruction per item.
-12. Warnings: command or condition first, then the risk. "Do not run this against production. The command deletes rows."
+9. State the fact, not its importance. Delete words that carry no fact: simply, seamlessly, robust, powerful, comprehensive, leverage, crucial, "in order to", "it is worth noting". No "not just X, it is Y". No decorative triplets. No "in conclusion".
+10. Use formatting only where it carries structure. No bold lead-ins, no bold as emphasis, no emoji, no heading over two sentences. A vertical list is for three or more parallel items or steps: colon on the lead-in, uppercase start, one instruction per item. A diagram is formatting with structure: use it for parts with connections, for steps with branches, or for levels. Read `references/visuals.md` before you draw a diagram.
+11. Warnings: command or condition first, then the risk. "Do not run this against production. The command deletes rows."
 
 Use American spelling. `references/word-swaps.md` maps the overused words to plain ones. For an error message, a runbook, an incident report, release notes, a commit message, or UI copy, read `references/use-cases.md` first. It names the mode and the pattern for each.
 
@@ -67,20 +69,29 @@ Voice samples. People wrote these two passages for the SQLite documentation, whi
 
 Every chat reply, in every mode, follows these rules:
 
-1. Answer in prose by default. Use a label line, a list, or a table only when the content has that shape. The shapes are separate blocks, three or more parallel items, steps in order, and a comparison across attributes. No bold. A code block is legal when the reader must copy it.
+1. Answer in prose by default. Use a label line, a list, or a table only when the content has that shape. The shapes are separate blocks, three or more parallel items, steps in order, a comparison across attributes, and parts with connections between them. No bold. A code block is legal when the reader must copy it, and for a Mermaid or ASCII diagram.
 2. The first sentence gives the answer or the result. Do not restate the question.
 3. No em-dashes. Name the relation ("because", "but", "for example") or write two sentences.
-4. Ground each concept before you lean on it. The first time you use a term or an identifier that the reader has not met, say what it is in a few words ("idempotent (safe to run twice)"). Do not use a name that you made up during the session.
+4. Use only names that the source, the request, the code, or the earlier text already uses. Do not invent a name during the session. Do not define a term that any of those already defines or uses. Add a definition only when the request asks for one. In that case, define the term once, in a few words, at its first use.
 5. No openers ("Certainly", "Great question") and no closers ("I hope this helps", "Let me know").
 6. Do not shorten quoted error text, security warnings, or confirmations before a destructive action.
 
 Before: The failure stems from control-plane leader election during pod churn — nothing to worry about!
 After: The pods restarted and the queue lost its leader for a short time. It recovered without help. You do not have to do anything.
 
+## Visuals
+
+Draw a diagram only when the shape of the content needs it or the user asks for one. The shapes are parts with connections, steps with branches, states in order, and levels. Treat a request for a picture, a diagram, Mermaid, or ASCII as a request for a diagram. Treat a statement of visual learning, for example "I am a visual learner", the same way.
+
+Give the answer in the first prose sentence first. Then give one small diagram in a fenced code block. Use ASCII by default in a chat reply, because chat shows code and code renders in a fixed-width font. Use Mermaid when the destination renders Mermaid and the reader must copy or edit the source.
+
+In a document, read `references/visuals.md` before you draft. Keep each node, each arrow, and each label true to the source or to the request. Name the relation on each arrow when the relation is not clear from the shapes alone. Give the diagram one prose sentence of introduction.
+
 ## Self-Check Before You Deliver
 
 1. Reply: search for `—` and `**`. Remove each one. For each `#` and each line that starts with `-`, make sure that the content has that shape.
 2. Document: read your three shortest sentences. If one is a fragment or lost a reason, join it to its neighbor. Search for `has been`, `should`, `;`, `—`, `, making`, `**`, `check`, `verify`, `config`, and any heading that covers fewer than three sentences. Fix each hit. Read each sentence: can you point to the source statement behind it? If not, delete it or say what is missing.
+3. Visual: search the labels for `**`, `—`, and `;`. Remove each hit. Make sure that each node, each arrow, and each label traces to the source or to the request. Make sure that the fence closes and that the language tag is `mermaid` or `ascii`.
 
 ## Levels
 
@@ -110,3 +121,4 @@ These rules are for facts and instructions, not marketing copy or brand writing,
 - `references/strict-vocabulary.md`: the dictionary discipline for Strict mode
 - `references/word-swaps.md`: a map from overused words to plain ones
 - `references/use-cases.md`: the mode and the pattern for error messages, runbooks, incident reports, release notes, commits, agent prompts, UI copy, and translation prep
+- `references/visuals.md`: when to draw a diagram, Mermaid or ASCII, the rules for labels and arrows, and the script notes for diagrams

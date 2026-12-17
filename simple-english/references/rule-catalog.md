@@ -163,3 +163,11 @@ One word, one meaning, one part of speech, for the whole document (Rules 1.11, 9
 - The verify concept is `make sure that`, never check, verify, confirm, validate, or ensure as verbs. Strict mode routes the rest with `references/strict-vocabulary.md`.
 - Common swaps: however → but, therefore → as a result, since (= because) → because, perform → do, avoid → prevent, repeat → do again, acceptable → permitted, now → delete it.
 
+## Diagrams (local extension, not ASD-STE100)
+
+Diagrams are not part of the 53 rules. The full guidance is in `references/visuals.md`.
+
+- A diagram in a `mermaid` or `ascii` fence is code, not prose. Do not apply the complete-sentence rules to node labels.
+- Do apply one word one meaning (Rules 1.11 and 9.4), the approved modals can, will, and must in labels, and condition before command (Rule 5.4) to decision labels.
+- In CHECK mode, report a diagram fault with a pointer to `references/visuals.md`. Do not report it under a rule number from this file.
+
